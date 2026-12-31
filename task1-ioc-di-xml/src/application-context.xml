@@ -8,14 +8,6 @@
     http://www.springframework.org/schema/context/spring-context.xsd">
 
     <context:property-placeholder location="classpath:application.properties"/>
-    <bean id="emailNotificationServiceBean" class="com.qayas.example.EmailNotificationService">
-    </bean>
-    <bean id="smsNotificationServiceBean" class="com.qayas.example.SmsNotificationService">
-    </bean>
+    <context:component-scan base-package="com.qayas.example"/>
 
-    <bean id="userServiceBean" class="com.qayas.example.UserService">
-        <constructor-arg ref="smsNotificationServiceBean"/>
-        <property name="name" value="${applicationUser.name}"/>
-        <property name="age" value="${applicationUser.age}"/>
-    </bean>
 </beans>
